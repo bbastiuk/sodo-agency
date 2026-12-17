@@ -1,0 +1,20 @@
+name: SODO review
+on:
+  workflow_dispatch:
+  push:
+    branches: ['preview/sodo-clarity-1218']
+    paths: ['.github/workflows/sodo-review.yml', '.agents/skills/sodo-review/**', '**/*.html', 'css/**', 'js/**', 'lang/**']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check js/main.js && node scripts/build-lang.mjs && git diff --exit-code -- en/index.html pl/index.html
+      - run: npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: '"$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium'
+      - run: NODE_PATH="$RUNNER_TEMP/qa/node_modules" node .agents/skills/sodo-review/check.cjs
