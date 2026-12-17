@@ -405,7 +405,7 @@ function heroFit() {
     // невеликий захід під заголовок: композиція лишається шаруватою,
     // але жодна літера не лягає на обличчя
     const over = Math.min(h1.offsetHeight * 0.18, 52);
-    const h    = Math.max(room + over, 180);
+    const h    = Math.max(room + over, 75);
 
     // Панелі браузера на телефоні згортаються й розгортаються під час
     // прокрутки і щоразу шлють resize. Висота героя від цього не
@@ -1347,7 +1347,12 @@ function consent() {
   let saved = null;
   try { saved = localStorage.getItem(CONSENT); } catch { /* приватний режим */ }
 
-  const show = on => { box.hidden = !on; };
+  const syncNotice = () => {
+    if (!box.hidden) body.style.setProperty('--notice-h', box.offsetHeight + 'px');
+    refit?.();
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(syncNotice).observe(box);
+  const show = on => { box.hidden = !on; syncNotice(); };
   if (saved !== 'yes' && saved !== 'no') show(true);
 
   box.addEventListener('click', e => {
