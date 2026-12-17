@@ -79,7 +79,7 @@ window.sodoPixel = function () {
 };
 try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } catch (e) {}
 </script>
-<link rel="stylesheet" href="/css/glass.css?v=1">
+<link rel="stylesheet" href="/css/glass.css?v=2">
 </head>
 
 <body class="is-loading">
@@ -103,8 +103,8 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
 
   <nav class="hd__nav" aria-label="Main navigation" data-i18n-aria="aria.nav">
     <a href="#serv" data-i18n="menu.serv">Services</a>
-    <a href="#how" data-i18n="menu.how">How we work</a>
     <a href="#cases" data-i18n="menu.cases">Cases</a>
+    <a href="#how" data-i18n="menu.how">How we work</a>
     <a href="#form" data-i18n="menu.form">Contact</a>
   </nav>
 
@@ -125,8 +125,8 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
 <div class="mn" id="menu" hidden>
   <nav class="mn__nav" aria-label="Menu" data-i18n-aria="aria.menu">
     <a href="#serv"><i>01</i><span data-i18n="menu.serv">Services</span></a>
-    <a href="#how"><i>02</i><span data-i18n="menu.how">How we work</span></a>
-    <a href="#cases"><i>03</i><span data-i18n="menu.cases">Cases</span></a>
+    <a href="#cases"><i>02</i><span data-i18n="menu.cases">Cases</span></a>
+    <a href="#how"><i>03</i><span data-i18n="menu.how">How we work</span></a>
     <a href="#form"><i>04</i><span data-i18n="menu.form">Contact</span></a>
   </nav>
   <div class="mn__foot">
@@ -193,14 +193,14 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
       <li role="presentation"><button class="sw__tab" type="button"
         role="tab" id="tab0" aria-controls="svc0" aria-selected="false" tabindex="0">
         <i class="sw__i" aria-hidden="true">01</i>
-        <svg class="sw__cue" viewBox="0 0 32 32" aria-hidden="true" focusable="false" vector-effect="non-scaling-stroke"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M13 12.5l8 3.6-3.5 1.4-1.4 3.5z"/></svg>
+        <svg class="sw__cue" viewBox="0 0 32 32" aria-hidden="true" focusable="false" vector-effect="non-scaling-stroke"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M12 11.5l10 4.5-4.3 1.7L16 22z"/></svg>
         <span class="sw__nm" data-i18n="serv.n0">SMM</span>
         <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
       </button></li>
       <li role="presentation"><button class="sw__tab" type="button"
         role="tab" id="tab1" aria-controls="svc1" aria-selected="false" tabindex="-1">
         <i class="sw__i" aria-hidden="true">02</i>
-        <svg class="sw__cue" viewBox="0 0 32 32" aria-hidden="true" focusable="false" vector-effect="non-scaling-stroke"><rect x="9.5" y="3" width="13" height="26" rx="4"/><path d="M14 12.4l5.4 3.6-5.4 3.6z"/></svg>
+        <svg class="sw__cue" viewBox="0 0 32 32" aria-hidden="true" focusable="false" vector-effect="non-scaling-stroke"><rect x="9.5" y="3" width="13" height="26" rx="4"/><path d="M13.5 11.5l6.8 4.5-6.8 4.5z"/></svg>
         <span class="sw__nm" data-i18n="serv.n1">TikTok</span>
         <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
       </button></li>
@@ -315,53 +315,7 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
 </section>
 
 
-<!-- ═══════════ 04 · ЦИКЛ SODO ═══════════ -->
-<section class="cycle" id="cycle" aria-labelledby="cycleT">
-  <header class="sh">
-    <p class="lab" data-i18n="cycle.lab">The SODO cycle</p>
-    <h2 class="sh__t" data-i18n="cycle.title" id="cycleT">We don't guess. We test.</h2>
-  </header>
-
-  <p class="cycle__p" data-i18n="cycle.text">Planned tests every month. What works, we scale. What doesn't, we change. You see everything.</p>
-
-  <ol class="road" id="road">
-      <li class="road__s"><i class="road__n">1</i>
-        <div class="road__b">
-          <h3 data-i18n="cycle.h0">Hypothesis</h3>
-          <p data-i18n="cycle.p0">What exactly will work for your business, and why.</p>
-        </div></li>
-      <li class="road__s"><i class="road__n">2</i>
-        <div class="road__b">
-          <h3 data-i18n="cycle.h1">Test</h3>
-          <p data-i18n="cycle.p1">We launch on a small budget.</p>
-        </div></li>
-      <li class="road__s"><i class="road__n">3</i>
-        <div class="road__b">
-          <h3 data-i18n="cycle.h2">Conclusion</h3>
-          <p data-i18n="cycle.p2">We look at the numbers, not at gut feeling.</p>
-        </div></li>
-      <li class="road__s"><i class="road__n">4</i>
-        <div class="road__b">
-          <h3 data-i18n="cycle.h3">Scale</h3>
-          <p data-i18n="cycle.p3">What worked, we push further.</p>
-        </div></li>
-  </ol>
-
-  <p class="cycle__a" data-i18n="cycle.accent">We even tailor our service packages to your results.</p>
-</section>
-
-
-<!-- ═══════════ 05 · ОДИН НА НІШУ ═══════════ -->
-<section class="one" aria-labelledby="oneT">
-  <div class="one__say">
-    <h2 class="one__t" data-i18n="one.title" id="oneT">One per niche. One per city.</h2>
-    <p class="one__p" data-i18n="one.text">We never work with two competitors side by side. So all our ideas, tests and results work only for you, not for the business across the street.</p>
-    <p class="one__s"><span class="hl" data-i18n="one.small">Is your spot still free? We'll check in 5 minutes.</span></p>
-  </div>
-</section>
-
-
-<!-- ═══════════ 06 · КЕЙСИ ═══════════ -->
+<!-- ═══════════ 04 · КЕЙСИ ═══════════ -->
 <section class="cases" id="cases" aria-labelledby="casesT">
   <header class="sh">
     <h2 class="sh__t" data-i18n="cases.title" id="casesT">What changes when we step in</h2>
@@ -449,6 +403,52 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
 
   <a class="lead" href="https://www.instagram.com/sodo.agency/" target="_blank" rel="noopener"
      ><span data-i18n="cases.cta">See our cases on Instagram</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg></a>
+</section>
+
+
+<!-- ═══════════ 05 · ОДИН НА НІШУ ═══════════ -->
+<section class="one" aria-labelledby="oneT">
+  <div class="one__say">
+    <h2 class="one__t" data-i18n="one.title" id="oneT">One per niche. One per city.</h2>
+    <p class="one__p" data-i18n="one.text">We never work with two competitors side by side. So all our ideas, tests and results work only for you, not for the business across the street.</p>
+    <p class="one__s"><a class="one__link" href="#form"><span data-i18n="one.small">Is your spot still free? We'll check in 5 minutes.</span><span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+
+
+<!-- ═══════════ 06 · ЦИКЛ SODO ═══════════ -->
+<section class="cycle" id="cycle" aria-labelledby="cycleT">
+  <header class="sh">
+    <p class="lab" data-i18n="cycle.lab">The SODO cycle</p>
+    <h2 class="sh__t" data-i18n="cycle.title" id="cycleT">We don't guess. We test.</h2>
+  </header>
+
+  <p class="cycle__p" data-i18n="cycle.text">Planned tests every month. What works, we scale. What doesn't, we change. You see everything.</p>
+
+  <ol class="road" id="road">
+      <li class="road__s"><i class="road__n">1</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h0">Hypothesis</h3>
+          <p data-i18n="cycle.p0">What exactly will work for your business, and why.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">2</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h1">Test</h3>
+          <p data-i18n="cycle.p1">We launch on a small budget.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">3</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h2">Conclusion</h3>
+          <p data-i18n="cycle.p2">We look at the numbers, not at gut feeling.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">4</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h3">Scale</h3>
+          <p data-i18n="cycle.p3">What worked, we push further.</p>
+        </div></li>
+  </ol>
+
+  <p class="cycle__a" data-i18n="cycle.accent">We even tailor our service packages to your results.</p>
 </section>
 
 
@@ -753,6 +753,6 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
   </p>
 </div>
 
-<script src="/js/main.js?v=25" defer></script>
+<script src="/js/main.js?v=26" defer></script>
 </body>
 </html>

@@ -835,8 +835,40 @@ function rail(list, items, dots, prop) {
 function road() {
   const list = $('#road');
   if (!list) return;
-  const dots = $$('.road__n', list);
-  if (dots.length) rail(list, $$('.road__s', list), dots, '--road');
+  const items = Array.from(list.children);
+  const controls = document.createElement('div');
+  const notes = document.createElement('div');
+  controls.className = 'loop__controls';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-labelledby','cycleT');
+  notes.className = 'loop__notes';
+  notes.setAttribute('aria-live','polite');
+  function select(index) {
+    Array.from(controls.children).forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i===index));
+      notes.children[i].setAttribute('aria-hidden',String(i!==index));
+    });
+  }
+  items.forEach((item,i) => {
+    const button = document.createElement('button');
+    const note = item.querySelector('p');
+    note.id = 'loop-note-' + i;
+    button.type = 'button';
+    button.setAttribute('aria-controls',note.id);
+    const number = document.createElement('i');
+    number.textContent = String(i+1).padStart(2,'0');
+    const label = document.createElement('span');
+    label.textContent = item.querySelector('h3').textContent;
+    button.append(number,label);
+    button.addEventListener('click',()=>select(i));
+    controls.append(button);
+    notes.append(note);
+  });
+  select(0);
+  const loop = document.createElement('div');
+  loop.className = 'loop';
+  loop.append(controls,notes);
+  list.replaceWith(loop);
 }
 
 /* ────────────────────────────────────────────
