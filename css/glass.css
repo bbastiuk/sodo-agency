@@ -40,7 +40,7 @@
 }
 .case__no{position:absolute;top:14px;left:var(--pad);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 9px}
 .case__no::after{display:none}
-.case__card .case__n{font-size:clamp(16px,5vw,25px)}
+.case__card .case__n{font-size:clamp(16px,4.85vw,25px)}
 .case__card .case__row{margin-top:14px}
 .case__card .case__row--res{padding-top:0}
 .case__row--res .case__v b{font-weight:750}
@@ -81,7 +81,7 @@
  @keyframes sodoPulse{0%{scale:.82}60%{scale:1.08}100%{scale:1}}
  @keyframes sodoFloat{to{translate:1.4% -1.5%}}
 }
-@media(prefers-reduced-transparency:reduce){.sw__tab:not(.is-on){background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.sw__tab:not(.is-on){background:linear-gradient(145deg,#fff 0%,var(--card) 35%,#f6f1f1 75%,var(--card));backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 #tab4 .sw__nm{font-size:clamp(12px,10.05cqi,23px);line-height:1.12;text-wrap:balance}
 
@@ -100,7 +100,7 @@
 .loop button i{display:block;font:600 13px var(--num);margin-bottom:14px}
 .loop button::after{content:"→";position:absolute;top:10px;right:14px;font-size:20px}
 .loop button:last-child::after{content:"↻"}
-.loop button span{font:700 clamp(16px,1.4vw,23px)/1.1 var(--ui);overflow-wrap:anywhere}
+.loop button span{font:700 clamp(16px,1.4vw,23px)/1.1 var(--text);overflow-wrap:anywhere}
 .loop__notes{display:grid;margin-top:12px;padding:18px 20px;background:var(--ink);color:var(--card);border-radius:16px}
 .loop__notes p{grid-area:1/1;align-self:center;line-height:1.5}
 .loop__notes [aria-hidden=true]{visibility:hidden}
@@ -111,3 +111,16 @@
  .loop button[aria-pressed=true]::after{content:"●";font-size:13px;top:13px}
 }
 @media(max-width:370px){.case__card .case__n{font-size:4.7vw}.loop button span{font-size:15px}}
+
+@media (prefers-reduced-transparency:reduce){
+ .sw__tabs li:nth-child(3n+2) .sw__tab:not(.is-on){background:linear-gradient(215deg,#ffedf2,var(--card) 44%,#f2f1ee)}
+ .sw__tabs li:nth-child(3n+1) .sw__tab:not(.is-on){background:linear-gradient(142deg,#fff,var(--card) 50%,#f7edef)}
+}
+@media (max-width:620px){
+ .cases .sh{padding-top:36px}
+ .cases .gal{margin-top:22px}
+ .case__card .case__c{margin-top:6px}
+ .case__card .case__row{margin-top:11px}
+ .case__card .case__bg,.case:hover .case__bg{margin-bottom:14px}
+ .cases .gal__bar{margin-top:14px}
+}
