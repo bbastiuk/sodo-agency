@@ -2,7 +2,7 @@ name: SODO review
 on:
   workflow_dispatch:
   push:
-    branches: ['preview/sodo-clarity-1218']
+    branches: ['preview/sodo-type-1218']
     paths: ['.github/workflows/sodo-review.yml', '.agents/skills/sodo-review/**', '**/*.html', 'css/**', 'js/**', 'lang/**']
 permissions:
   contents: read

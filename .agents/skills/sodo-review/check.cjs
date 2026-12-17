@@ -38,7 +38,9 @@ async function check(browser, lang, width) {
   assert.equal(await page.locator('.sw__tab').count(), 6)
   for (let i = 0; i < 6; i++) {
     const tab = page.locator('#tab' + i)
-    await tab.locator('svg.sw__cue').waitFor()
+    await tab.locator('.sw__go').waitFor()
+    assert.ok(!await tab.locator('.sw__cue').isVisible())
+    assert.ok(await tab.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'card overflow')
     await tab.click()
     await page.locator('#svc' + i + '.is-on').waitFor()
     assert.equal(await tab.getAttribute('aria-selected'), 'true')

@@ -128,3 +128,9 @@
  .case__card .case__bg,.case:hover .case__bg{margin-bottom:14px}
  .cases .gal__bar{margin-top:14px}
 }
+
+/* Type-led services */
+.sw__tab{--pad:clamp(10px,8cqi,20px);padding:var(--pad);min-height:clamp(110px,29vw,146px)}
+.sw__tab .sw__cue,.sw__i::after{display:none}
+.sw__tab .sw__go{top:var(--pad);right:var(--pad);bottom:auto;width:18px;height:18px}
+.sw__tab .sw__nm{margin-bottom:0}
