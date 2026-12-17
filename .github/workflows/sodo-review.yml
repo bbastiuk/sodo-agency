@@ -8,13 +8,12 @@ permissions:
   contents: read
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: node --check js/main.js && node scripts/build-lang.mjs && git diff --exit-code -- en/index.html pl/index.html
       - run: npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-      - run: '"$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium'
-      - run: NODE_PATH="$RUNNER_TEMP/qa/node_modules" node .agents/skills/sodo-review/check.cjs
+      - run: CHROMIUM_PATH="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/qa/node_modules" node .agents/skills/sodo-review/check.cjs
