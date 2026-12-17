@@ -1,0 +1,73 @@
+/* SODO • smoked glass preview */
+.sw__tabs{position:relative;isolation:isolate;gap:10px}
+.sw__tabs::before{
+ content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;border-radius:22px;
+ background:radial-gradient(ellipse 75% 48% at 105% 3%,#fa9bb6,transparent 95%),
+ radial-gradient(ellipse 65% 45% at -5% 90%,#fb98b5,transparent 96%),
+ linear-gradient(137deg,#edeae8 22%,#bbb6b9 42%,#fa9bb6 49%,#faf4f3 53%,#aba6aa 60%,#edeae8 82%);
+ filter:blur(10px);opacity:.88
+}
+.sw__tabs li{min-width:0;container-type:inline-size}
+.sw__tab{
+ width:100%;min-width:0;border-radius:21px;border:1px solid #fff7;
+ background:linear-gradient(140deg,#ffffff24,transparent 40%,#0001 68%,#ffffff12),#131216d9;
+ box-shadow:inset 0 1px 1px #fff5,inset 1px 0 1px #fff2,inset 0 -2px 3px #0003,0 6px 12px -7px #24142166;
+ padding:clamp(10px,8cqi,20px)
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .sw__tab:not(.is-on){
+  -webkit-backdrop-filter:blur(9px) saturate(155%);backdrop-filter:blur(9px) saturate(155%);
+  background:linear-gradient(135deg,#ffffff18,transparent 36%,#0002 70%,#fff1),linear-gradient(165deg,#131216c4,#0d0a11e6)
+ }
+}
+.sw__tab::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#fff1,transparent 28%);box-shadow:inset 0 0 0 1px #ffffff12}
+.sw__tab .sw__i{color:#f3e8ecb8}
+.sw__nm{max-width:100%;font-size:clamp(13px,11.55cqi,24px);line-height:1.08;overflow-wrap:anywhere}
+.sw__cue{opacity:.94;stroke:#ffb1cb;stroke-width:1.65}
+.sw__go{opacity:.85}
+.sw__tab.is-on{background:linear-gradient(140deg,#ffe4ec,#ffa9c3 42%,#fa90ae);box-shadow:inset 0 1px 2px #ffffffe0,0 6px 17px -7px #da527faa}
+.sw__tab.is-on .sw__cue{opacity:.86}
+.svc__n{overflow-wrap:anywhere}
+.one{background:linear-gradient(115deg,#ffb6ca,var(--pink) 72%);position:relative;isolation:isolate;overflow:hidden;border:none}
+.one::before{content:"1";position:absolute;right:3%;top:50%;transform:translateY(-50%);font:900 clamp(300px,38vw,600px)/1 var(--display);color:#fff3;pointer-events:none;z-index:-1}
+.one__p{color:#302027}
+.one .hl{background:transparent;text-decoration:underline;text-underline-offset:5px}
+.case__bg{opacity:.39;mask-image:linear-gradient(170deg,#0009,#0004 40%,#000 60%,transparent 86%);-webkit-mask-image:linear-gradient(170deg,#0009,#0004 40%,#000 60%,transparent 86%)}
+.case__row--res .case__v b{font-weight:750}
+.case__card{border-radius:18px}
+.form input,.form textarea{font-size:16px}
+.form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.form .btn[type=submit]{background:var(--pink);color:var(--ink);border-radius:15px}
+.hd__lang-b,.hd__lang-b.is-on{border-radius:14px}
+@media(max-width:900px){
+ .hd::before{inset:3px 6px;border-radius:19px;border:1px solid #fff7;box-shadow:0 4px 16px -8px #0004}
+ body.is-scrolled:not(.is-menu):not(.is-ondark) .hd::before{background:#f5f3f0e0}
+ body.is-ondark .hd::before{background:#161516ed;border-color:#fff2}
+ .hd__lang-b{min-height:40px;height:40px}
+ .dock .btn{border-radius:30px;position:relative;padding-inline:46px;box-shadow:0 0 0 5px #ffffff85,0 4px 18px #21142030}
+ .dock .btn::after{content:"↗";position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:37px;height:37px;background:var(--pink);color:var(--ink);border-radius:50%;font:600 21px/1 system-ui}
+ .form .btn[type=submit]{width:100%}
+}
+@media(max-width:620px){
+ .hero__w--1{font-size:8.45vw}
+ .hero__w--2{font-size:13.6vw}
+ html:lang(en) .hero__w--2,html:lang(pl) .hero__w--2{font-size:14vw}
+ .hero__lead{font-size:clamp(15px,4vw,17px)}
+ .one__t{font-size:clamp(24px,7vw,38px);text-wrap:balance}
+ .one__p{max-width:34ch}
+ .sw__tab{min-height:clamp(141px,41vw,178px)}
+}
+@media(max-width:355px){
+ .hd{gap:6px;padding-inline:13px}
+ .hd__lang-b{min-width:33px;width:33px;padding:0}
+ .dock .btn{padding-inline:30px 45px;font-size:13px}
+ .sw__cue{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sw__tab:active{transform:scale(.97)}
+ .sw__tab.is-on .sw__cue{animation:sodoPulse .48s ease-out}
+ .fig--hero .fig__soft{animation:sodoFloat 10s ease-in-out infinite alternate}
+ @keyframes sodoPulse{0%{scale:.82}60%{scale:1.08}100%{scale:1}}
+ @keyframes sodoFloat{to{translate:1.4% -1.5%}}
+}
+@media(prefers-reduced-transparency:reduce){.sw__tab:not(.is-on){background:#242126;backdrop-filter:none;-webkit-backdrop-filter:none}}
