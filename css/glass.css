@@ -5,7 +5,7 @@
  background:radial-gradient(ellipse 75% 48% at 105% 3%,#fa9bb6,transparent 95%),
  radial-gradient(ellipse 65% 45% at -5% 90%,#fb98b5,transparent 96%),
  linear-gradient(137deg,#edeae8 22%,#bbb6b9 42%,#fa9bb6 49%,#faf4f3 53%,#aba6aa 60%,#edeae8 82%);
- filter:blur(10px);opacity:.88
+ filter:blur(7px);opacity:1
 }
 .sw__tabs li{min-width:0;container-type:inline-size}
 .sw__tab{
@@ -17,12 +17,12 @@
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .sw__tab:not(.is-on){
   -webkit-backdrop-filter:blur(9px) saturate(155%);backdrop-filter:blur(9px) saturate(155%);
-  background:linear-gradient(135deg,#ffffff18,transparent 36%,#0002 70%,#fff1),linear-gradient(165deg,#131216c4,#0d0a11e6)
+  background:linear-gradient(135deg,#ffffff38,transparent 30%,#0001 68%,#fff2),linear-gradient(165deg,#17131c94,#100c16db)
  }
 }
 .sw__tab::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#fff1,transparent 28%);box-shadow:inset 0 0 0 1px #ffffff12}
 .sw__tab .sw__i{color:#f3e8ecb8}
-.sw__nm{max-width:100%;font-size:clamp(13px,11.55cqi,24px);line-height:1.08;overflow-wrap:anywhere}
+.sw__nm{max-width:100%;font-size:clamp(13px,11.3cqi,24px);line-height:1.08;overflow-wrap:anywhere}
 .sw__cue{opacity:.94;stroke:#ffb1cb;stroke-width:1.65}
 .sw__go{opacity:.85}
 .sw__tab.is-on{background:linear-gradient(140deg,#ffe4ec,#ffa9c3 42%,#fa90ae);box-shadow:inset 0 1px 2px #ffffffe0,0 6px 17px -7px #da527faa}
@@ -71,3 +71,11 @@
  @keyframes sodoFloat{to{translate:1.4% -1.5%}}
 }
 @media(prefers-reduced-transparency:reduce){.sw__tab:not(.is-on){background:#242126;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+#tab4 .sw__nm{font-size:clamp(12px,10.05cqi,23px);line-height:1.12;text-wrap:balance}
+.sw__tabs li:nth-child(3n+1) .sw__tab:not(.is-on)::after{background:radial-gradient(ellipse 105% 90% at -15% 115%,#ff91b95e,transparent 80%),linear-gradient(125deg,#fff2,transparent 35%)}
+.sw__tabs li:nth-child(3n+2) .sw__tab:not(.is-on)::after{background:radial-gradient(ellipse 85% 70% at 108% -2%,#ffa5c552,transparent 83%)}
+.sw__tab:not(.is-on) .sw__cue{stroke:#ffc4d8;opacity:1}
+@media(max-width:900px){.hd{padding-inline:max(17px,var(--gut))}.hd__lang-b,.hd__lang-b.is-on{border-radius:13px}}
+@media(max-width:355px){.hd{padding-inline:15px;gap:4px}.hd__lang{gap:0}}
+@media(max-width:330px){.hd__lang-b{min-width:31px;width:31px}.hd__menu{gap:5px}}
