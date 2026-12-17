@@ -37,7 +37,7 @@
 .case__card .case__bg,.case:hover .case__bg{
  position:static;z-index:auto;display:block;flex:none;width:calc(100% + 2 * var(--pad));height:clamp(145px,36vw,232px);
  margin:0 calc(-1 * var(--pad)) 18px;opacity:.64;scale:1;
- filter:grayscale(1) blur(clamp(7px,1.9vw,12px)) contrast(.84);
+ filter:grayscale(1) blur(clamp(5.6px,1.52vw,9.6px)) contrast(.84);
  clip-path:inset(0);
  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 46%,#000a 75%,transparent 100%);
  mask-image:linear-gradient(to bottom,#000 0%,#000 46%,#000a 75%,transparent 100%)
