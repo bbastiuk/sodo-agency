@@ -17,12 +17,16 @@
 }
 .sw__tab .sw__i{color:var(--ink-muted)}
 .sw__nm{max-width:100%;font-size:clamp(13px,11.3cqi,24px);line-height:1.08;overflow-wrap:anywhere}
-.sw__tab .sw__cue,.sw__tab.is-on .sw__cue,.sw__tab:hover .sw__cue{opacity:1;stroke:var(--ink);stroke-width:1.55}
-.sw__tab:not(.is-on):is(#tab0,#tab1) .sw__cue path,
-#tab2:not(.is-on) .sw__cue circle:nth-child(2),
-#tab4:not(.is-on) .sw__cue circle{fill:var(--pink);stroke:var(--ink);stroke-width:1.15}
-#tab3:not(.is-on) .sw__cue path:last-child,#tab5:not(.is-on) .sw__cue path:last-child{stroke:var(--pink);stroke-width:2.8}
-.sw__tab.is-on .sw__cue :is(circle,rect){fill:#ffffff55}
+.sw__tab .sw__cue,.sw__tab.is-on .sw__cue,.sw__tab:hover .sw__cue{
+ --detail:var(--pink);opacity:1;stroke:var(--ink);stroke-width:2.6;
+ fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.sw__tab.is-on .sw__cue{--detail:var(--pink-soft)}
+.sw__cue *{vector-effect:none}
+.sw__cue .paper{fill:var(--card)}
+.sw__cue .accent{fill:var(--detail)}
+.sw__cue .ink{fill:var(--ink)}
+
 .sw__go{opacity:.78}
 .sw__tab.is-on{background:linear-gradient(135deg,#fff5,transparent 65%),var(--pink);box-shadow:inset 0 1px 2px #fffd,0 5px 16px -10px #16151455}
 .svc__n{overflow-wrap:anywhere}
