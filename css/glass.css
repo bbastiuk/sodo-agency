@@ -36,7 +36,11 @@
 .case__card{--pad:clamp(17px,2vw,28px);padding:0 var(--pad) var(--pad)}
 .case__card .case__bg,.case:hover .case__bg{
  position:static;z-index:auto;display:block;flex:none;width:calc(100% + 2 * var(--pad));height:clamp(145px,36vw,232px);
- margin:0 calc(-1 * var(--pad)) 18px;opacity:1;scale:1;mask-image:none;-webkit-mask-image:none;filter:grayscale(1)
+ margin:0 calc(-1 * var(--pad)) 18px;opacity:.64;scale:1;
+ filter:grayscale(1) blur(clamp(7px,1.9vw,12px)) contrast(.84);
+ clip-path:inset(0);
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 46%,#000a 75%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 46%,#000a 75%,transparent 100%)
 }
 .case__no{position:absolute;top:14px;left:var(--pad);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 9px}
 .case__no::after{display:none}
