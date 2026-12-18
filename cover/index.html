@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SODO — digital-агенція: SMM, таргет, сайти</title>
+<meta name="description" content="SODO — Залучаємо клієнтів через рекламу й контент. Створюємо AI-агентів, які відповідають на запитання та приймають заявки, навіть коли ви офлайн.">
+<meta name="theme-color" content="#F2F1EE">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="SODO — вас мають помічати">
+<meta property="og:description" content="Залучаємо клієнтів через рекламу й контент. Створюємо AI-агентів, які відповідають на запитання та приймають заявки, навіть коли ви офлайн.">
+<meta property="og:url" content="https://www.sodoagency.eu/">
+<meta property="og:image" content="https://www.sodoagency.eu/assets/images/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SODO — вас мають помічати">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://www.sodoagency.eu/">
+<link rel="alternate" hreflang="uk" href="https://www.sodoagency.eu/">
+<link rel="alternate" hreflang="en" href="https://www.sodoagency.eu/en/">
+<link rel="alternate" hreflang="pl" href="https://www.sodoagency.eu/pl/">
+<link rel="alternate" hreflang="x-default" href="https://www.sodoagency.eu/">
+
+<!-- Тільки на кореневій: чи не відвести людину на /en/ чи /pl/.
+     Стоїть до стилів, щоб українська навіть не почала малюватись.
+     Порядок: ?lang= зі старих посилань -> вибір, зроблений кліком
+     у перемикачі -> мітка в utm -> мова браузера. Пошуковиків не
+     чіпаємо: корінь для них — українська сторінка. -->
+<script id="langGo">
+(function () {
+  var P = { pl: '/pl/', en: '/en/' }, K = 'sodo:lang';
+  var q = new URLSearchParams(location.search), to = null;
+  var go = function (c) {
+    q.delete('lang');
+    var s = q.toString();
+    location.replace(P[c] + (s ? '?' + s : '') + location.hash);
+  };
+  var asked = q.get('lang');
+  if (asked) {
+    try { localStorage.setItem(K, asked); } catch (e) {}
+    if (P[asked]) return go(asked);
+    return;
+  }
+  try { to = localStorage.getItem(K); } catch (e) {}
+  if (to) { if (P[to]) go(to); return; }
+  if (/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+  var tag = function (re) {
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = (q.get(keys[i]) || '').toLowerCase().split(/[^a-z0-9]+/);
+      for (var j = 0; j < v.length; j++) if (re.test(v[j])) return true;
+    }
+    return false;
+  };
+  if (tag(/^(pl|pol|poland|polska|polski|polskie)$/)) return go('pl');
+  if (tag(/^(en|eng|english)$/)) return go('en');
+  var list = navigator.languages || [navigator.language || ''];
+  for (var i = 0; i < list.length; i++) {
+    var c = String(list[i]).toLowerCase();
+    if (c.indexOf('uk') === 0) return;
+    if (c.indexOf('pl') === 0) return go('pl');
+  }
+})();
+</script>
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+<link rel="preload" href="/assets/fonts/Montserrat-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Montserrat-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Pixelify-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/figures/figure.webp">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=20">
+
+<noscript><style>
+  .load{display:none}
+  .rv{opacity:1!important;transform:none!important}
+  .hero__w,.hero__foot{opacity:1!important;transform:none!important}
+  .hero__mark{transform:scaleX(1)!important}
+  .qa__a{display:block!important;height:auto!important}
+  .road::after,.steps::after{clip-path:none!important}
+  .road__s,.step{opacity:1!important}
+  .road__n{background:var(--pink)!important;color:var(--ink)!important}
+  .steps::after{transform:scaleY(1)!important}
+  .step p{opacity:1!important;translate:0 0!important}
+  .svc.is-on .fold__i{opacity:1!important;translate:0 0!important}
+  /* Вибору немає, поки немає JS, тож показуємо всі послуги підряд. */
+  .sw__box{height:auto!important;margin-top:30px!important}
+  .svc{position:static!important;grid-area:auto!important;
+       opacity:1!important;visibility:visible!important;translate:0 0!important;
+       margin-bottom:12px}
+  .svc .fold__i{opacity:1!important;translate:0 0!important}
+  .sw__add,.sw__fine{display:block!important}
+  .fig__sharp{-webkit-mask-image:none!important;mask-image:none!important}
+</style></noscript>
+<!-- Meta Pixel — тільки після згоди (RODO). До згоди window.fbq немає
+     зовсім, а main.js кличе його через обгортку, що мовчить без пікселя.
+     Вибір живе в localStorage 'sodo:consent': 'yes' | 'no'. Версію
+     для <noscript> прибрано: без скрипта згоду не спитати. -->
+<script>
+window.sodoPixel = function () {
+  if (window.fbq) return;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq.disablePushState = true; // якір #form це не новий перегляд
+  fbq('init', '1090963936981555');
+  fbq('track', 'PageView');
+};
+try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/glass.css?v=5">
+<style>
+body .hero,body:has(#ck:not([hidden])) .hero{grid-template-rows:minmax(0,1fr) auto;row-gap:clamp(16px,3svh,32px);padding-top:calc(var(--hd-safe) + 10px)}
+.hero #fig{display:none}
+.hero #heroT{grid-row:1;align-self:stretch;position:relative;padding:0;container-type:size;min-height:min(50vw,220px)}
+.hero #heroT svg{display:block;position:absolute;inset:0;margin:auto;width:min(100cqw,112cqh);height:min(100cqh,116cqw);overflow:hidden;border-radius:clamp(14px,4vw,25px)}
+.hero .hero__foot{grid-row:2}
+@media(min-width:850px){
+ body .hero,body:has(#ck:not([hidden])) .hero{grid-template-columns:58fr 37fr;grid-template-rows:1fr;gap:5%;padding-top:calc(var(--hd-safe) + 30px)}
+ .hero .hero__foot{grid-area:1/2;align-self:center}
+}
+</style></head>
+
+<body class="is-loading">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ═══════════ ЗАВАНТАЖЕННЯ ═══════════ -->
+<div class="load" id="load" aria-hidden="true">
+  <p class="load__w" id="loadWord" data-i18n="load.word" lang="en">GET VISIBLE</p>
+  <span class="load__bar" id="loadBar"></span>
+</div>
+<p class="vh" role="status" id="loadSr" data-i18n="load.sr">Завантаження</p>
+
+<a class="skip" href="#main" data-i18n="skip">Перейти до змісту</a>
+
+<!-- ═══════════ ШАПКА ═══════════ -->
+<header class="hd" id="hd">
+  <a class="hd__brand" href="#top" aria-label="SODO — на початок" data-i18n-aria="aria.brand">
+    <span class="mark" aria-hidden="true"></span>
+  </a>
+
+  <nav class="hd__nav" aria-label="Основна навігація" data-i18n-aria="aria.nav">
+    <a href="#serv" data-i18n="menu.serv">Послуги</a>
+    <a href="#cases" data-i18n="menu.cases">Кейси</a>
+    <a href="#how" data-i18n="menu.how">Як працюємо</a>
+    <a href="#form" data-i18n="menu.form">Контакти</a>
+  </nav>
+
+  <div class="hd__lang" id="lang" role="group" aria-label="Мова сайту" data-i18n-aria="aria.lang">
+    <a class="hd__lang-b is-on" aria-current="true" href="/" hreflang="uk" lang="uk" data-lang="uk">UA</a>
+    <a class="hd__lang-b" href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+    <a class="hd__lang-b" href="/pl/" hreflang="pl" lang="pl" data-lang="pl">PL</a>
+  </div>
+
+  <button class="hd__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="hd__menu-t" data-open="Меню" data-close="Закрити"
+      data-i18n-open="menu.open" data-i18n-close="menu.close">Меню</span>
+    <span class="hd__menu-i" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<!-- ═══════════ ПОВНОЕКРАННЕ МЕНЮ ═══════════ -->
+<div class="mn" id="menu" hidden>
+  <nav class="mn__nav" aria-label="Меню" data-i18n-aria="aria.menu">
+    <a href="#serv"><i>01</i><span data-i18n="menu.serv">Послуги</span></a>
+    <a href="#cases"><i>02</i><span data-i18n="menu.cases">Кейси</span></a>
+    <a href="#how"><i>03</i><span data-i18n="menu.how">Як працюємо</span></a>
+    <a href="#form"><i>04</i><span data-i18n="menu.form">Контакти</span></a>
+  </nav>
+  <div class="mn__foot">
+    <p class="mn__lab" data-i18n="mn.direct">Напишіть напряму</p>
+    <p class="mn__links">
+      <a href="https://t.me/sodoagency" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/sodo.agency/" target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ═══════════ 01 · ПЕРШИЙ ЕКРАН ═══════════ -->
+<section class="hero" aria-labelledby="heroT">
+
+  <div class="fig fig--hero" id="fig" aria-hidden="true">
+    <span class="fig__halo"></span>
+    <img class="fig__far"   src="/assets/figures/figure.webp" alt="" width="913" height="1207">
+    <img class="fig__soft"  src="/assets/figures/figure.webp" alt="" width="913" height="1207">
+    <img class="fig__sharp" src="/assets/figures/figure.webp" alt="" width="913" height="1207">
+  </div>
+
+  <h1 class="hero__t" id="heroT"><span class="vh">Вас мають помічати</span><svg aria-hidden="true" focusable="false" viewBox="0 0 1000 1050" preserveAspectRatio="none"><defs><linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#161514" stop-opacity="0"/><stop offset="1" stop-color="#161514"/></linearGradient><filter id="grainsoft"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="1000" height="1050" fill="#FA9BB6"/><path fill="#161514" transform="translate(39 46) scale(0.4168173598553345 0.4959016393442623) translate(-62 716)" d="M62 0V-700H417Q547 -700 618.5 -652.0Q690 -604 690 -517Q690 -432 624.0 -382.5Q558 -333 446 -333L466 -387Q585 -387 653.0 -340.0Q721 -293 721 -203Q721 -110 647.0 -55.0Q573 0 436 0ZM294 -165H425Q454 -165 468.5 -179.5Q483 -194 483 -221Q483 -248 468.5 -261.5Q454 -275 425 -275H294ZM294 -431H394Q424 -431 438.0 -444.0Q452 -457 452 -482Q452 -508 438.0 -521.5Q424 -535 394 -535H294ZM734 0 1040 -700H1272L1578 0H1334L1108 -588H1200L974 0ZM916 -122 976 -292H1298L1358 -122ZM1960 16Q1876 16 1804.5 -10.5Q1733 -37 1680.5 -86.0Q1628 -135 1599.0 -202.0Q1570 -269 1570 -350Q1570 -431 1599.0 -498.0Q1628 -565 1680.5 -614.0Q1733 -663 1804.5 -689.5Q1876 -716 1960 -716Q2063 -716 2142.5 -680.0Q2222 -644 2274 -576L2125 -443Q2094 -482 2056.5 -503.5Q2019 -525 1972 -525Q1935 -525 1905.0 -513.0Q1875 -501 1853.5 -478.0Q1832 -455 1820.0 -422.5Q1808 -390 1808 -350Q1808 -310 1820.0 -277.5Q1832 -245 1853.5 -222.0Q1875 -199 1905.0 -187.0Q1935 -175 1972 -175Q2019 -175 2056.5 -196.5Q2094 -218 2125 -257L2274 -124Q2222 -57 2142.5 -20.5Q2063 16 1960 16Z"/><image href="/assets/figures/figure.webp" x="90" y="139" width="848" height="1100" filter="url(#grainsoft)"/><rect y="435" width="1000" height="615" fill="url(#shade)"/><path fill="#F2F1EE" transform="translate(43 640) scale(0.2161649680018962 0.24180327868852458) translate(-62 716)" d="M62 0V-700H256L536 -243H434L706 -700H900L902 0H687L685 -376H719L533 -63H429L235 -376H277V0ZM966 0 1272 -700H1504L1810 0H1566L1340 -588H1432L1206 0ZM1148 -122 1208 -292H1530L1590 -122ZM2536 16Q2452 16 2381.5 -11.0Q2311 -38 2258.5 -87.5Q2206 -137 2177.5 -204.0Q2149 -271 2149 -350Q2149 -430 2177.5 -496.5Q2206 -563 2258.5 -612.5Q2311 -662 2381.5 -689.0Q2452 -716 2536 -716Q2620 -716 2690.5 -689.0Q2761 -662 2813.0 -612.5Q2865 -563 2893.5 -496.5Q2922 -430 2922 -350Q2922 -271 2893.5 -204.0Q2865 -137 2813.0 -87.5Q2761 -38 2690.5 -11.0Q2620 16 2536 16ZM1875 0V-700H2107V-452H2288V-258H2107V0ZM2536 -175Q2567 -175 2593.5 -187.0Q2620 -199 2640.5 -221.5Q2661 -244 2672.5 -276.5Q2684 -309 2684 -350Q2684 -391 2672.5 -423.5Q2661 -456 2640.5 -478.5Q2620 -501 2593.5 -513.0Q2567 -525 2536 -525Q2505 -525 2478.0 -513.0Q2451 -501 2430.5 -478.5Q2410 -456 2398.5 -423.5Q2387 -391 2387 -350Q2387 -309 2398.5 -276.5Q2410 -244 2430.5 -221.5Q2451 -199 2478.0 -187.0Q2505 -175 2536 -175ZM3139 0V-568L3190 -517H2934V-700H3576V-517H3320L3371 -568V0ZM3631 0V-700H3863V-485H4008Q4136 -485 4208.5 -427.5Q4281 -370 4281 -254Q4281 -129 4199.0 -64.5Q4117 0 3978 0ZM3863 -165H3962Q3997 -165 4020.5 -187.5Q4044 -210 4044 -250Q4044 -290 4020.5 -305.0Q3997 -320 3962 -320H3863Z"/><path fill="#F2F1EE" transform="translate(43 849) scale(0.15847089487402258 0.20491803278688525) translate(-62 716)" d="M62 0V-700H739V0H507V-567L558 -517H243L294 -567V0ZM1204 16Q1118 16 1045.5 -11.0Q973 -38 920.0 -87.5Q867 -137 837.5 -204.0Q808 -271 808 -350Q808 -430 837.5 -496.5Q867 -563 920.0 -612.5Q973 -662 1045.5 -689.0Q1118 -716 1203 -716Q1289 -716 1361.0 -689.0Q1433 -662 1486.0 -612.5Q1539 -563 1568.5 -496.5Q1598 -430 1598 -350Q1598 -271 1568.5 -204.0Q1539 -137 1486.0 -87.5Q1433 -38 1361.0 -11.0Q1289 16 1204 16ZM1203 -175Q1236 -175 1264.5 -187.0Q1293 -199 1314.5 -221.5Q1336 -244 1348.0 -276.5Q1360 -309 1360 -350Q1360 -391 1348.0 -423.5Q1336 -456 1314.5 -478.5Q1293 -501 1264.5 -513.0Q1236 -525 1203 -525Q1170 -525 1141.5 -513.0Q1113 -501 1091.5 -478.5Q1070 -456 1058.0 -423.5Q1046 -391 1046 -350Q1046 -309 1058.0 -276.5Q1070 -244 1091.5 -221.5Q1113 -199 1141.5 -187.0Q1170 -175 1203 -175ZM1669 0V-700H1863L2143 -243H2041L2313 -700H2507L2509 0H2294L2292 -376H2326L2140 -63H2036L1842 -376H1884V0ZM2602 0V-700H2834V0ZM3216 -203Q3062 -203 2981.5 -276.0Q2901 -349 2901 -489V-700H3133V-515Q3133 -451 3161.0 -420.5Q3189 -390 3246 -390Q3285 -390 3316.0 -397.5Q3347 -405 3368 -419L3374 -235Q3329 -219 3290.5 -211.0Q3252 -203 3216 -203ZM3343 0V-700H3575V0ZM3610 0 3916 -700H4148L4454 0H4210L3984 -588H4076L3850 0ZM3792 -122 3852 -292H4174L4234 -122ZM4632 0V-568L4683 -517H4427V-700H5069V-517H4813L4864 -568V0ZM5122 0V-700H5354V-336L5595 -700H5817V0H5585V-363L5345 0Z"/></svg></h1>
+
+  <div class="hero__foot">
+    <p class="hero__lead" id="heroLead" data-i18n="hero.lead">Залучаємо клієнтів через рекламу й контент. Створюємо AI-агентів, які відповідають на запитання та приймають заявки, навіть коли ви офлайн.</p>
+    <a class="lead lead--hero" href="#form"><span data-i18n="hero.cta">Обговоримо проєкт</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14M12.8 5.7 19 12l-6.2 6.3"/></svg></a>
+  </div>
+</section>
+
+
+<!-- ═══════════ 02 · ЦИФРИ ═══════════ -->
+<section class="stats" aria-label="Цифри досвіду" data-i18n-aria="aria.stats">
+  <ul class="stats__l">
+    <li class="stat">
+      <b class="stat__n" data-i18n="one.n0" data-count>30+</b>
+      <span class="stat__c" data-i18n="one.c0">ніш</span></li>
+    <li class="stat">
+      <b class="stat__n" data-i18n="one.n1" data-count>3 роки</b>
+      <span class="stat__c" data-i18n="one.c1">з одним клієнтом</span></li>
+    <li class="stat">
+      <b class="stat__n" data-i18n="one.n2" data-count>52</b>
+      <span class="stat__c" data-i18n="one.c2">проєкти</span></li>
+  </ul>
+</section>
+
+
+<!-- ═══════════ 03 · ПОСЛУГИ ═══════════ -->
+<section class="serv" id="serv" aria-labelledby="servT">
+  <header class="sh">
+    <h2 class="sh__t" data-i18n="serv.title" id="servT">Все, щоб вас знайшли й купили</h2>
+    <p class="sh__i" data-i18n="serv.sub">Беремо окремо або під ключ.</p>
+  </header>
+
+  <div class="sw" id="sw">
+    <ul class="sw__tabs" role="tablist" aria-label="Напрями роботи" data-i18n-aria="aria.tabs">
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab0" aria-controls="svc0" aria-selected="false" tabindex="0">
+        <i class="sw__i" aria-hidden="true">01</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service0D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service0P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service0W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><rect x="10" y="5" width="44" height="54" rx="10" fill="url(#service0D)"/><rect x="14" y="10" width="36" height="29" rx="6" fill="url(#service0P)"/><circle cx="40" cy="18" r="3.6" fill="url(#service0D)"/><path fill="url(#service0D)" d="M14 35 24 23q2-2 4 0l8 9 4-4q2-2 4 0l6 7v5H14Z"/><path d="M18 44h27M18 51h16" stroke="url(#service0W)" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <span class="sw__nm" data-i18n="serv.n0">SMM</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab1" aria-controls="svc1" aria-selected="false" tabindex="-1">
+        <i class="sw__i" aria-hidden="true">02</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service1D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service1P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service1W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><rect fill="url(#service1P)" x="21" y="6" width="32" height="48" rx="10" transform="rotate(10 37 30)"/><rect fill="url(#service1D)" x="10" y="9" width="35" height="50" rx="11"/><path fill="url(#service1W)" d="M23 26q0-3 2.7-1.6l11 7.3q2.6 1.7 0 3.4l-11 7.3Q23 44 23 41Z"/></svg>
+        <span class="sw__nm" data-i18n="serv.n1">TikTok</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab2" aria-controls="svc2" aria-selected="false" tabindex="-1">
+        <i class="sw__i" aria-hidden="true">03</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service2D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service2P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service2W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><path fill="url(#service2D)" d="M56.6 25.8A26 26 0 1 1 38.2 7.4a4.5 4.5 0 0 1-2.4 8.7A17 17 0 1 0 48 28.2a4.5 4.5 0 0 1 8.6-2.4Z"/><path d="M8 32A24 24 0 0 1 36 8.4" fill="none" stroke="#fff" stroke-opacity=".33" stroke-width="1"/><path fill="url(#service2P)" d="M28 34a4.5 4.5 0 0 1 0-6L42 14l-2-3q-1-2 2-3L57 5q3-.5 2 3l-3 15q-.5 3-3 2l-4-3-14 13q-4 3-7-1Z"/><path d="M30 29 44 14l-3-4 16-4" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="1.1"/></svg>
+        <span class="sw__nm" data-i18n="serv.n2">Таргет</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab3" aria-controls="svc3" aria-selected="false" tabindex="-1">
+        <i class="sw__i" aria-hidden="true">04</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service3D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service3P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service3W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><rect x="3" y="8" width="54" height="42" rx="9" fill="url(#service3D)"/><g fill="url(#service3W)"><circle cx="11" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><circle cx="23" cy="15" r="1.8"/></g><path fill="url(#service3W)" d="M7 21h46v10L32 24q-6-2-4 4l5 18H13q-6 0-6-6Z"/><path fill="url(#service3P)" d="M32 29q-.6-2 1.6-1.3L60 38q2 1-.2 2l-10 3.2 8.5 9q1.2 1.3 0 2.5L55 58q-1.2 1.2-2.5-.1l-8.6-9.2L40 58q-1 2-1.8-.2Z"/></svg>
+        <span class="sw__nm" data-i18n="serv.n3">Сайти</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab4" aria-controls="svc4" aria-selected="false" tabindex="-1">
+        <i class="sw__i" aria-hidden="true">05</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service4D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service4P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service4W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><path fill="url(#service4D)" d="M8 29A24 24 0 0 1 47 13l4-4q2-2 2 1v13q0 2-2 2H38q-3 0-1-2l5-5A17 17 0 0 0 15 30q-1 4-5 3-3-1-2-4Z"/><path fill="url(#service4D)" d="M56 35A24 24 0 0 1 17 51l-4 4q-2 2-2-1V41q0-2 2-2h13q3 0 1 2l-5 5a17 17 0 0 0 27-12q1-4 5-3 3 1 2 4Z"/><path fill="url(#service4P)" d="M30.5 19q1.5-4 3 0c1.7 7 4.5 10 12 11.5q4 1.5 0 3c-7.5 1.7-10.3 4.5-12 11.5q-1.5 4-3 0C29 38 26 35 19 33.5q-4-1.5 0-3C26 29 29 26 30.5 19Z"/></svg>
+        <span class="sw__nm" data-i18n="serv.n4">AI-автоматизації</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+      <li role="presentation"><button class="sw__tab" type="button"
+        role="tab" id="tab5" aria-controls="svc5" aria-selected="false" tabindex="-1">
+        <i class="sw__i" aria-hidden="true">06</i>
+        <svg class="sw__cue" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="service5D" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#707075"/><stop offset=".52" stop-color="#303033"/><stop offset="1" stop-color="#161514"/></linearGradient><linearGradient id="service5P" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#ffd9e4"/><stop offset=".52" stop-color="#fa9bb6"/><stop offset="1" stop-color="#fa9bb6"/></linearGradient><linearGradient id="service5W" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e5e3e3"/></linearGradient></defs><path fill="url(#service5P)" d="M40 22C52 22 61 29 61 39c0 5-2 9-7 12l3 8-12-4C30 57 20 50 20 39s9-17 20-17Z"/><path fill="url(#service5D)" d="M26 6C13 6 3 14 3 25c0 6 3 11 9 15l-3 9 13-6C37 45 49 37 49 25 49 14 39 6 26 6Z" opacity=".96"/><path d="M14 20h23M14 28h15" stroke="url(#service5W)" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <span class="sw__nm" data-i18n="serv.n5">Консультації</span>
+        <svg class="sw__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg>
+      </button></li>
+    </ul>
+
+    <div class="sw__box" id="swBox">
+      <article class="svc" id="svc0" role="tabpanel" aria-labelledby="tab0">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n0">SMM</h3>
+          <p class="svc__pr" data-i18n="serv.pr0">Ціна від $550</p>
+        </div>
+        <p class="svc__d" data-i18n="serv.d0">Контент, який зупиняє скрол і продає. Створюємо систему, яка працює на заявки.</p>
+        <ul class="fold__list">
+          <li class="fold__i"><i class="fold__n">[01]</i><b data-i18n="serv.t0_0">Стратегія</b> <span data-i18n="serv.x0_0">— що і навіщо публікуємо, будуємо план</span></li>
+          <li class="fold__i"><i class="fold__n">[02]</i><b data-i18n="serv.t0_1">Контент</b> <span data-i18n="serv.x0_1">— монтаж, сценарії, дизайн</span></li>
+          <li class="fold__i"><i class="fold__n">[03]</i><b data-i18n="serv.t0_2">Публікація</b> <span data-i18n="serv.x0_2">— ми тримаємо ритм, а ви не думаєте про це</span></li>
+          <li class="fold__i"><i class="fold__n">[04]</i><b data-i18n="serv.t0_3">Ідеї</b> <span data-i18n="serv.x0_3">— такі, щоб зупинити скрол</span></li>
+          <li class="fold__i"><i class="fold__n">[05]</i><b data-i18n="serv.t0_4">Аналітика</b> <span data-i18n="serv.x0_4">— бачимо цифри, приймаємо рішення</span></li>
+        </ul>
+      </article>
+      <article class="svc" id="svc1" role="tabpanel" aria-labelledby="tab1">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n1">TikTok</h3>
+          <p class="svc__pr" data-i18n="serv.pr1">Ціна від $500</p>
+        </div>
+        <ul class="fold__list">
+          <li class="fold__i"><i class="fold__n">[01]</i><b data-i18n="serv.t1_0">Стратегія</b> <span data-i18n="serv.x1_0">— що і навіщо публікуємо</span></li>
+          <li class="fold__i"><i class="fold__n">[02]</i><b data-i18n="serv.t1_1">Контент</b> <span data-i18n="serv.x1_1">— зйомки під ключ</span></li>
+          <li class="fold__i"><i class="fold__n">[03]</i><b data-i18n="serv.t1_2">Рубрикатор</b> <span data-i18n="serv.x1_2">— шукаємо працюючі звʼязки</span></li>
+          <li class="fold__i"><i class="fold__n">[04]</i><b data-i18n="serv.t1_3">Ідеї</b> <span data-i18n="serv.x1_3">— такі, щоб зупинити скрол</span></li>
+          <li class="fold__i"><i class="fold__n">[05]</i><b data-i18n="serv.t1_4">Аналітика</b> <span data-i18n="serv.x1_4">— бачимо цифри, приймаємо рішення</span></li>
+        </ul>
+      </article>
+      <article class="svc" id="svc2" role="tabpanel" aria-labelledby="tab2">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n2">Таргет</h3>
+          <p class="svc__pr" data-i18n="serv.pr2">Ціна від $350</p>
+        </div>
+        <p class="svc__d" data-i18n="serv.d2">Крутимо рекламу, доки вона не окупиться. Не спрацювала, значить міняємо. Спрацювала — посилюємо.</p>
+        <ul class="fold__list">
+          <li class="fold__i"><i class="fold__n">[01]</i><b data-i18n="serv.t2_0">Аналіз</b> <span data-i18n="serv.x2_0">— розбираємо вашу нішу</span></li>
+          <li class="fold__i"><i class="fold__n">[02]</i><b data-i18n="serv.t2_1">Рекламна стратегія</b> <span data-i18n="serv.x2_1">— складаємо гіпотези</span></li>
+          <li class="fold__i"><i class="fold__n">[03]</i><b data-i18n="serv.t2_2">Креативи</b> <span data-i18n="serv.x2_2">— реалізація рекламного банера під ключ</span></li>
+          <li class="fold__i"><i class="fold__n">[04]</i><b data-i18n="serv.t2_3">Запуск</b> <span data-i18n="serv.x2_3">— тестування і оптимізація</span></li>
+          <li class="fold__i"><i class="fold__n">[05]</i><b data-i18n="serv.t2_4">Аналітика</b> <span data-i18n="serv.x2_4">— щоденна звітність і місячний підсумок</span></li>
+        </ul>
+      </article>
+      <article class="svc" id="svc3" role="tabpanel" aria-labelledby="tab3">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n3">Сайти</h3>
+          <p class="svc__pr" data-i18n="serv.pr3">Ціна від $350</p>
+        </div>
+        <p class="svc__d" data-i18n="serv.d3">Гарні та зручні, а головне, що збирають заявки. Від першого екрана до кнопки «Купити».</p>
+        <ul class="fold__list">
+          <li class="fold__i"><i class="fold__n">[01]</i><b data-i18n="serv.t3_0">Ідея</b> <span data-i18n="serv.x3_0">— куди хочеться зайти</span></li>
+          <li class="fold__i"><i class="fold__n">[02]</i><b data-i18n="serv.t3_1">Структура</b> <span data-i18n="serv.x3_1">— клієнт розуміє, що замовити і як</span></li>
+          <li class="fold__i"><i class="fold__n">[03]</i><b data-i18n="serv.t3_2">Запуск</b> <span data-i18n="serv.x3_2">— отримуєте готовий сайт</span></li>
+        </ul>
+      </article>
+      <article class="svc svc--plain" id="svc4" role="tabpanel" aria-labelledby="tab4">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n4">AI-автоматизації</h3>
+          <p class="svc__pr" data-i18n="serv.pr4">За запитом</p>
+        </div>
+        <p class="svc__d" data-i18n="serv.d4">Створюємо AI-агентів і голосових ботів, які відповідають клієнтам, уточнюють деталі та передають заявки в CRM. З’єднуємо сайт, месенджери й таблиці, щоб команда не переносила дані вручну.</p>
+      </article>
+      <article class="svc svc--plain" id="svc5" role="tabpanel" aria-labelledby="tab5">
+        <div class="svc__head">
+          <h3 class="svc__n" data-i18n="serv.n5">Консультації</h3>
+          <p class="svc__pr" data-i18n="serv.pr5">За запитом</p>
+        </div>
+        <p class="svc__d" data-i18n="serv.d5">Погляд збоку на ваш маркетинг: що працює, що зливає бюджет, що робити далі.</p>
+      </article>
+    </div>
+
+    <p class="sw__add" data-i18n="serv.add">Додатково: зйомка під ключ — за запитом</p>
+    <p class="sw__fine" data-i18n="serv.fine">Ціни від. Остаточна вартість після брифу. Пакет підганяємо під ваш бюджет і нішу</p>
+
+    <div class="sw__foot">
+      <p class="sw__note" data-i18n="serv.note">Формат підбираємо під ваш запит.</p>
+      <a class="lead" href="#form"><span data-i18n="serv.cta">Не знаєте, що саме вам треба? Розкажемо</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14M12.8 5.7 19 12l-6.2 6.3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ 04 · КЕЙСИ ═══════════ -->
+<section class="cases" id="cases" aria-labelledby="casesT">
+  <header class="sh">
+    <h2 class="sh__t" data-i18n="cases.title" id="casesT">Що змінюється, коли ми беремося</h2>
+    <p class="sh__i" data-i18n="cases.sub">Повні кейси й відео-відгуки в Instagram.</p>
+  </header>
+
+  <div class="gal rv" id="gal">
+    <ol class="gal__track" id="galTrack">
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--community" src="/assets/cases/community.webp" alt="" loading="lazy" decoding="async" width="719" height="1280">
+          <i class="case__no" aria-hidden="true">01</i>
+          <h3 class="case__n" data-i18n="case.n0">Комʼюніті</h3>
+          <p class="case__c" data-i18n="case.c0">Познань</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b0">Старт з нуля, жодних соцмереж, бренд без образу, обмежений бюджет.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r0">Заявка по <b>$1,20</b> в перший місяць роботи. За рік імʼя почало працювати саме на себе, і половина квитків розходилась органічно.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--legal" src="/assets/cases/legal.webp" alt="" loading="lazy" decoding="async" width="900" height="1171">
+          <i class="case__no" aria-hidden="true">02</i>
+          <h3 class="case__n" data-i18n="case.n1">Легалізація</h3>
+          <p class="case__c" data-i18n="case.c1">Познань</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b1">Старт з нуля, без бази клієнтів.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r1">Заявка по <b>$3,90</b> вже на другий місяць роботи.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--jobs" src="/assets/cases/jobs.webp" alt="" loading="lazy" decoding="async" width="900" height="1038">
+          <i class="case__no" aria-hidden="true">03</i>
+          <h3 class="case__n" data-i18n="case.n2">Працевлаштування</h3>
+          <p class="case__c" data-i18n="case.c2">Таргет</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b2">Потрібно було набрати кандидатів на 5 вакансій у Німеччині.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r2">Запустили окрему рекламу під кожну вакансію й отримали <b>525 заявок за місяць по ≈ $2,90</b>.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--beauty" src="/assets/cases/beauty.webp" alt="" loading="lazy" decoding="async" width="900" height="1015">
+          <i class="case__no" aria-hidden="true">04</i>
+          <h3 class="case__n" data-i18n="case.n3">Студія краси</h3>
+          <p class="case__c" data-i18n="case.c3">Познань</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b3">Жодних соцмереж, бренд без образу.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r3">Про студію знають всі, а сміливі ідеї впізнають з першого погляду.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--sushi" src="/assets/cases/sushi.webp" alt="" loading="lazy" decoding="async" width="762" height="506">
+          <i class="case__no" aria-hidden="true">05</i>
+          <h3 class="case__n" data-i18n="case.n4">Суші-ресторан</h3>
+          <p class="case__c" data-i18n="case.c4">Сайт</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b4">Ресторану був потрібен власний канал для онлайн-замовлень.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r4">Створили сайт зі зручним меню й онлайн-оплатою. Гості можуть вибрати страви та оплатити замовлення на самовивіз без дзвінка.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--recruiting" src="/assets/cases/recruiting.webp" alt="" loading="lazy" decoding="async" width="762" height="506">
+          <i class="case__no" aria-hidden="true">06</i>
+          <h3 class="case__n" data-i18n="case.n5">AI-агент</h3>
+          <p class="case__c" data-i18n="case.c5">Для рекрутингу</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b5">Рекрутери вручну шукали у Facebook-групах дописи людей, які шукають роботу.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r5">AI-агент перевіряє групи за ключовими словами й надсилає посилання на дописи в Telegram. Рекрутер вирішує, з ким зв’язатися.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--construction" src="/assets/cases/construction.webp" alt="" loading="lazy" decoding="async" width="762" height="506">
+          <i class="case__no" aria-hidden="true">07</i>
+          <h3 class="case__n" data-i18n="case.n6">Будівництво</h3>
+          <p class="case__c" data-i18n="case.c6">Таргет</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b6">Будівельній компанії потрібно було знайти працівників і бачити, що відбувається з кожною заявкою.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r6">Отримали <b>120 відгуків по ≈ $1,40</b> і зібрали їх у CRM, де команда бачить статус кожного кандидата.</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="case">
+        <div class="case__card">
+          <img class="case__bg case__bg--barber" src="/assets/cases/barber.webp" alt="" loading="lazy" decoding="async" width="762" height="506">
+          <i class="case__no" aria-hidden="true">08</i>
+          <h3 class="case__n" data-i18n="case.n7">Барбершоп</h3>
+          <p class="case__c" data-i18n="case.c7">Google Ads</p>
+          <div class="case__row">
+            <span class="case__k" data-i18n="case.was">Було</span>
+            <p class="case__v" data-i18n="case.b7">З Google Maps не надходило звернень.</p>
+          </div>
+          <div class="case__row case__row--res">
+            <span class="case__k" data-i18n="case.now">Стало</span>
+            <p class="case__v"><span class="hl" data-i18n="case.r7">Запустили локальну рекламу в Google. Дзвінок або запит маршруту в середньому коштував <b>≈ $2,82</b>.</span></p>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="gal__bar">
+      <button class="gal__b" type="button" id="galPrev" data-d="-1"
+        aria-label="Попередній кейс" aria-controls="galTrack" data-i18n-aria="gal.prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12h-14M11.2 5.7 5 12l6.2 6.3"/></svg></button>
+      <button class="gal__b" type="button" id="galNext" data-d="1"
+        aria-label="Наступний кейс" aria-controls="galTrack" data-i18n-aria="gal.next">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14M12.8 5.7 19 12l-6.2 6.3"/></svg></button>
+      <p class="gal__c"><span id="galN">1</span> / <span id="galT">8</span></p>
+    </div>
+  </div>
+
+  <a class="lead" href="https://www.instagram.com/sodo.agency/" target="_blank" rel="noopener"
+     ><span data-i18n="cases.cta">Дивитись кейси в Instagram</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg></a>
+</section>
+
+
+<!-- ═══════════ 05 · ОДИН НА НІШУ ═══════════ -->
+<section class="one" aria-labelledby="oneT">
+  <div class="one__say">
+    <h2 class="one__t" data-i18n="one.title" id="oneT">Один на нішу. Один на місто.</h2>
+    <p class="one__p" data-i18n="one.text">Ми не ведемо двох конкурентів поруч. Тому всі наші ідеї, тести й результати працюють тільки на вас, а не на сусіда через дорогу.</p>
+    <p class="one__s"><a class="one__link" href="#form"><span data-i18n="one.small">Ваше місце ще вільне? Перевіримо за 5 хвилин.</span><span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+
+
+<!-- ═══════════ 06 · ЦИКЛ SODO ═══════════ -->
+<section class="cycle" id="cycle" aria-labelledby="cycleT">
+  <header class="sh">
+    <p class="lab" data-i18n="cycle.lab">Цикл SODO</p>
+    <h2 class="sh__t" data-i18n="cycle.title" id="cycleT">Ми не гадаємо. Ми перевіряємо.</h2>
+  </header>
+
+  <p class="cycle__p" data-i18n="cycle.text">Щомісяця заплановані тести. Що працює, масштабуємо. Що ні, міняємо. Ви бачите все.</p>
+
+  <ol class="road" id="road">
+      <li class="road__s"><i class="road__n">1</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h0">Гіпотеза</h3>
+          <p data-i18n="cycle.p0">Що саме й чому спрацює для вашого бізнесу.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">2</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h1">Тест</h3>
+          <p data-i18n="cycle.p1">Запускаємо на невеликому бюджеті.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">3</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h2">Висновок</h3>
+          <p data-i18n="cycle.p2">Дивимось на цифри, а не на відчуття.</p>
+        </div></li>
+      <li class="road__s"><i class="road__n">4</i>
+        <div class="road__b">
+          <h3 data-i18n="cycle.h3">Масштаб</h3>
+          <p data-i18n="cycle.p3">Те, що зайшло, підсилюємо.</p>
+        </div></li>
+  </ol>
+
+  <p class="cycle__a" data-i18n="cycle.accent">Ми навіть пакети послуг підганяємо під ваш результат.</p>
+</section>
+
+
+<!-- ═══════════ 07 · ЯК ПРАЦЮЄМО ═══════════ -->
+<section class="how" id="how" aria-labelledby="howT">
+  <header class="sh">
+    <h2 class="sh__t" data-i18n="how.title" id="howT">5 кроків від «привіт» до запуску</h2>
+  </header>
+  <ol class="steps" id="steps">
+    <li class="step"><i class="step__n">01</i>
+      <h3 data-i18n="how.h0">Дзвінок</h3>
+      <p data-i18n="how.p0">Розкажіть, що болить і чого хочете.</p></li>
+    <li class="step"><i class="step__n">02</i>
+      <h3 data-i18n="how.h1">Пропозиція</h3>
+      <p data-i18n="how.p1">Індивідуальна під ваш запит, а не з прайсу.</p></li>
+    <li class="step"><i class="step__n">03</i>
+      <h3 data-i18n="how.h2">Бриф</h3>
+      <p data-i18n="how.p2">Вивчаємо бізнес, аудиторію, конкурентів.</p></li>
+    <li class="step"><i class="step__n">04</i>
+      <h3 data-i18n="how.h3">Стратегія</h3>
+      <p data-i18n="how.p3">Чіткий план, що, де й навіщо робимо.</p></li>
+    <li class="step step--last"><i class="step__n">05</i>
+      <h3><span data-i18n="how.h4">Запуск</span><i class="step__dot" aria-hidden="true"></i></h3>
+      <p data-i18n="how.p4">Стартуємо й одразу тримаємо руку на пульсі.</p></li>
+  </ol>
+</section>
+
+
+<!-- ═══════════ 08 · ФОРМА ═══════════ -->
+<section class="form" id="form" aria-labelledby="formT">
+  <header class="sh">
+    <h2 class="sh__t" data-i18n="form.title" id="formT">Обговоримо проєкт?</h2>
+    <p class="sh__i" data-i18n="form.sub">Розкажіть, що хочете вирішити. Ми напишемо й скажемо чесно, чи зможемо допомогти.</p>
+  </header>
+
+  <form class="fm" id="fm" novalidate>
+    <div class="fm__grid">
+      <p class="fld">
+        <label for="f_name"><span data-i18n="form.name">Імʼя</span> <span class="fld__req" aria-hidden="true">*</span></label>
+        <input id="f_name" name="name" type="text" autocomplete="name" required aria-describedby="e_name">
+        <span class="fld__e" id="e_name" hidden></span>
+      </p>
+      <!-- Де писати, людина обирає сама. Нік — єдиний обовʼязковий
+           контакт; телефон запасний, на випадок закритих повідомлень. -->
+      <div class="fld fld--via">
+        <fieldset class="via">
+          <legend class="vh" data-i18n="form.tg">Telegram або Instagram</legend>
+          <label class="via__o"><input type="radio" name="via" value="telegram" checked><span>Telegram</span></label>
+          <label class="via__o"><input type="radio" name="via" value="instagram"><span>Instagram</span></label>
+          <span class="fld__req" aria-hidden="true">*</span>
+        </fieldset>
+        <label class="vh" for="f_tg" data-i18n="form.nick">Ваш нік</label>
+        <input id="f_tg" name="contact" type="text" placeholder="@нік" data-i18n-ph="form.ph" autocomplete="username"
+          autocapitalize="none" spellcheck="false"
+          required data-check="contact" aria-describedby="e_tg">
+        <span class="fld__e" id="e_tg" hidden></span>
+      </div>
+      <p class="fld fld--opt">
+        <label for="f_tel"><span data-i18n="form.tel">Телефон</span> <span class="fld__opt" data-i18n="form.opt">необовʼязково</span></label>
+        <input id="f_tel" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+          data-check="phone" aria-describedby="h_tel e_tel">
+        <span class="fld__h" id="h_tel" data-i18n="form.telhint">Про всяк випадок, якщо не вийде написати</span>
+        <span class="fld__e" id="e_tel" hidden></span>
+      </p>
+      <p class="fld fld--opt">
+        <label for="f_task"><span data-i18n="form.task">Що хочете вирішити?</span> <span class="fld__opt" data-i18n="form.opt">необовʼязково</span></label>
+        <textarea id="f_task" name="task" rows="3"></textarea>
+      </p>
+    </div>
+
+    <div class="fm__hp" aria-hidden="true">
+      <label for="f_company" data-i18n="form.trap">Не заповнюйте це поле</label>
+      <input id="f_company" name="company" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="fm__foot">
+      <button class="btn" type="submit" data-i18n="form.cta">Надіслати заявку</button>
+      <p class="fm__u" data-i18n="form.under">Беремо один бізнес у ніші й місті. Перевіримо, чи ваше місце вільне.</p>
+    </div>
+
+    <p class="fm__pv"><span data-i18n="form.pv">Як ми обробляємо ваші дані, написано в</span> <a href="/privacy/" data-i18n="form.pvl">політиці конфіденційності</a></p>
+    <p class="fm__err" id="fmErr" role="alert" hidden></p>
+  </form>
+
+  <div class="fm__ok" id="fmOk" role="status" hidden>
+    <p><span data-i18n="form.done">Дякуємо! Скоро напишемо вам. А поки гляньте наш Instagram</span>
+      <a href="https://www.instagram.com/sodo.agency/" target="_blank" rel="noopener">@sodo.agency<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9.6 7H17v7.4"/></svg></a></p>
+  </div>
+</section>
+
+
+<!-- ═══════════ 09 · ПИТАННЯ Й ВІДПОВІДІ ═══════════ -->
+<section class="faq" id="faq" aria-labelledby="faqT">
+  <header class="sh">
+    <h2 class="sh__t" data-i18n="faq.title" id="faqT">Питання, які ви хотіли поставити</h2>
+  </header>
+
+  <div class="qa__all" id="qaList">
+    <div class="qa__g">
+      <h3 class="qa__gt" data-i18n="faq.g0">Гроші</h3>
+      <ul class="qa__list">
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa0"
+          id="qb0" data-i18n="faq.q0">Скільки це коштує?</button>
+        <div class="qa__a" id="qa0" role="region" aria-labelledby="qb0" hidden>
+          <p data-i18n="faq.a0">У секції послуг указані ціни «від»: Instagram від $550, TikTok від $500, таргет і сайти від $350, AI-автоматизації й консультації за запитом. Остаточну суму називаємо після брифу: вона залежить від обсягу й ніші. Якщо повний пакет вам не під силу, підберемо формат, який підійде. Фінальну суму озвучуємо один раз і без прихованих платежів.</p>
+        </div>
+      </li>
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa1"
+          id="qb1" data-i18n="faq.q1">Який мінімальний бюджет на рекламу?</button>
+        <div class="qa__a" id="qa1" role="region" aria-labelledby="qb1" hidden>
+          <p data-i18n="faq.a1">Рекомендуємо від $10 на день. Скільки потрібно саме вам, порахуємо разом після заявки. Рекламний бюджет ви платите окремо від наших послуг, напряму в рекламний кабінет.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa2"
+          id="qb2" data-i18n="faq.q2">Чи бувають приховані платежі?</button>
+        <div class="qa__a" id="qa2" role="region" aria-labelledby="qb2" hidden>
+          <p data-i18n="faq.a2">Ні. Фінальну суму озвучуємо одразу.</p>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <div class="qa__g">
+      <h3 class="qa__gt" data-i18n="faq.g1">Процес</h3>
+      <ul class="qa__list">
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa3"
+          id="qb3" data-i18n="faq.q3">Ви гарантуєте результат?</button>
+        <div class="qa__a" id="qa3" role="region" aria-labelledby="qb3" hidden>
+          <p data-i18n="faq.a3">Ні, і скажемо чому. Маркетинг приводить до вас людей, які зацікавились. Але купують вони вже в вас: багато залежить від продажів, сервісу, ціни й продукту. Хто гарантує результат, той або не розуміє, як все працює, або продає казку. Ми гарантуємо те, що залежить від нас: тести, швидкі зміни, прозорі цифри. Якщо щось не працює, першими скажемо чому, навіть коли проблема не в рекламі.</p>
+        </div>
+      </li>
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa4"
+          id="qb4" data-i18n="faq.q4">Що я отримаю за перший місяць?</button>
+        <div class="qa__a" id="qa4" role="region" aria-labelledby="qb4" hidden>
+          <p data-i18n="faq.a4">Залежить від пакету, який ви оберете. Візуальні зміни видно вже за перший місяць. На дзвінку скажемо, чого чекати саме вам.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa5"
+          id="qb5" data-i18n="faq.q5">Як я зрозумію, що це працює?</button>
+        <div class="qa__a" id="qa5" role="region" aria-labelledby="qb5" hidden>
+          <p data-i18n="faq.a5">Звіти надсилаємо щодня або щомісяця, залежно від послуги. З таргетом щоденні звіти обовʼязкові.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa6"
+          id="qb6" data-i18n="faq.q6">Чи можу я погоджувати контент?</button>
+        <div class="qa__a" id="qa6" role="region" aria-labelledby="qb6" hidden>
+          <p data-i18n="faq.a6">Звісно. Ми враховуємо ваші побажання, а якщо зробили інакше, пояснюємо чому.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa7"
+          id="qb7" data-i18n="faq.q7">Що від мене потрібно на старті?</button>
+        <div class="qa__a" id="qa7" role="region" aria-labelledby="qb7" hidden>
+          <p data-i18n="faq.a7">Відповісти на наші запитання, щоб ми швидко й ефективно влилися в проєкт, а ви витратили мінімум часу.</p>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <div class="qa__g">
+      <h3 class="qa__gt" data-i18n="faq.g2">Договір і доступи</h3>
+      <ul class="qa__list">
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa8"
+          id="qb8" data-i18n="faq.q8">Чи не візьмете ви мого конкурента?</button>
+        <div class="qa__a" id="qa8" role="region" aria-labelledby="qb8" hidden>
+          <p data-i18n="faq.a8">Ні. Це прописано в договорі. Ми не ведемо двох бізнесів однієї ніші в одному місті.</p>
+        </div>
+      </li>
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa9"
+          id="qb9" data-i18n="faq.q9">Чи є договір?</button>
+        <div class="qa__a" id="qa9" role="region" aria-labelledby="qb9" hidden>
+          <p data-i18n="faq.a9">Так. Мінімальний термін співпраці: 1 місяць.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa10"
+          id="qb10" data-i18n="faq.q10">Кому належать акаунти, кампанії та контент?</button>
+        <div class="qa__a" id="qa10" role="region" aria-labelledby="qb10" hidden>
+          <p data-i18n="faq.a10">Вам. Авторські права переходять до вас, а контент і кампанії залишаються з вами, навіть якщо ми більше не працюємо разом.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa11"
+          id="qb11" data-i18n="faq.q11">Як розірвати співпрацю?</button>
+        <div class="qa__a" id="qa11" role="region" aria-labelledby="qb11" hidden>
+          <p data-i18n="faq.a11">Повідомте нас за 14 днів. Ви отримаєте все, що було зроблено за час співпраці.</p>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <div class="qa__g">
+      <h3 class="qa__gt" data-i18n="faq.g3">Формат співпраці</h3>
+      <ul class="qa__list">
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa12"
+          id="qb12" data-i18n="faq.q12">Чи можна взяти тільки таргет або тільки SMM?</button>
+        <div class="qa__a" id="qa12" role="region" aria-labelledby="qb12" hidden>
+          <p data-i18n="faq.a12">Так. Можна окремо, можна все під ключ.</p>
+        </div>
+      </li>
+      <li class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa13"
+          id="qb13" data-i18n="faq.q13">Чим ви відрізняєтесь від інших агенцій?</button>
+        <div class="qa__a" id="qa13" role="region" aria-labelledby="qb13" hidden>
+          <p data-i18n="faq.a13">У нас зібрані спеціалісти у своїх напрямах. І ми гнучкі: спробували, не спрацювало, змінили, посилили. Навіть пакети послуг підганяємо під ваш результат.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa14"
+          id="qb14" data-i18n="faq.q14">Хто працюватиме з моїм проєктом?</button>
+        <div class="qa__a" id="qa14" role="region" aria-labelledby="qb14" hidden>
+          <p data-i18n="faq.a14">Спеціаліст, який відповідає за вашу зону: SMM, таргет, сайт чи AI-автоматизації.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa15"
+          id="qb15" data-i18n="faq.q15">Як часто ми будемо на звʼязку?</button>
+        <div class="qa__a" id="qa15" role="region" aria-labelledby="qb15" hidden>
+          <p data-i18n="faq.a15">Працюємо з понеділка по пʼятницю, з 10:00 до 18:00. Але не зможемо не відповісти на мем у суботу ввечері 😄</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa16"
+          id="qb16" data-i18n="faq.q16">Скільки часу це забирає в мене?</button>
+        <div class="qa__a" id="qa16" role="region" aria-labelledby="qb16" hidden>
+          <p data-i18n="faq.a16">Небагато. Ми беремо на себе все, від ідеї до запуску. Вам потрібно відповісти на наші запитання, погодити контент і рекламні рішення. Решту робимо ми.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa17"
+          id="qb17" data-i18n="faq.q17">З якими нішами ви не працюєте?</button>
+        <div class="qa__a" id="qa17" role="region" aria-labelledby="qb17" hidden>
+          <p data-i18n="faq.a17">Не беремо проєкти з обіцянками «швидких грошей», сірими схемами та продукти, які не проходять модерацію рекламних кабінетів. І не беремо другого клієнта в ніші й місті. Якщо ми не віримо в продукт, скажемо про це прямо. Все інше обговоримо на дзвінку.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa18"
+          id="qb18" data-i18n="faq.q18">Чи працюєте ви за межами Польщі?</button>
+        <div class="qa__a" id="qa18" role="region" aria-labelledby="qb18" hidden>
+          <p data-i18n="faq.a18">Так, працюємо по всій Європі.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa19"
+          id="qb19" data-i18n="faq.q19">У мене вже є сайт і підрядник. Це проблема?</button>
+        <div class="qa__a" id="qa19" role="region" aria-labelledby="qb19" hidden>
+          <p data-i18n="faq.a19">Ні, супер! Ми любимо нові знайомства й впевнені, що знайдемо спільну мову.</p>
+        </div>
+      </li>
+      <li class="qa qa--more">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa20"
+          id="qb20" data-i18n="faq.q20">Чи входять зйомки й монтаж у SMM?</button>
+        <div class="qa__a" id="qa20" role="region" aria-labelledby="qb20" hidden>
+          <p data-i18n="faq.a20">Так, входять. Є й індивідуальні рішення.</p>
+        </div>
+      </li>
+      </ul>
+    </div>
+  </div>
+
+  <button class="lead lead--btn" type="button" id="qaMore"
+    data-more="Показати ще" data-less="Згорнути"
+    data-i18n-more="faq.more" data-i18n-less="faq.less"
+    aria-expanded="false" aria-controls="qaList"><span>Показати ще</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14M12.8 5.7 19 12l-6.2 6.3"/></svg></button>
+</section>
+
+</main>
+
+<!-- липка дія: ховається, щойно форма зʼявляється в кадрі -->
+<div class="dock" id="dock" hidden>
+  <a class="btn" href="#form" data-i18n="hero.cta">Обговоримо проєкт</a>
+</div>
+
+<footer class="ft">
+  <span class="mark mark--ft" aria-hidden="true"></span>
+  <p class="ft__lg">
+    <a href="/privacy/" data-i18n="ft.privacy">Політика конфіденційності</a>
+    <button type="button" id="ckOpen" data-i18n="ft.cookie">Налаштування cookie</button>
+  </p>
+  <p class="ft__c">© <span id="yr">2026</span> SODO Sofiia Dombyk · NIP 7822966459</p>
+  <nav class="ft__nav" aria-label="Соцмережі" data-i18n-aria="aria.social">
+    <a href="https://t.me/sodoagency" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://www.instagram.com/sodo.agency/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</footer>
+
+<!-- згода на піксель: показується, поки людина не обрала; дві кнопки
+     однакової ваги, бо відмова має бути не важчою за згоду -->
+<div class="ck" id="ck" role="dialog" aria-labelledby="ckT" hidden>
+  <p class="ck__t" id="ckT"><span data-i18n="ck.text">Ми хочемо вмикати піксель Meta, щоб бачити, яка реклама приводить людей. Без вашої згоди він не працює.</span>
+    <a href="/privacy/" data-i18n="ck.more">Детальніше</a></p>
+  <p class="ck__b">
+    <button class="ck__btn ck__btn--on" type="button" data-ck="yes" data-i18n="ck.yes">Погоджуюсь</button>
+    <button class="ck__btn" type="button" data-ck="no" data-i18n="ck.no">Відмовитись</button>
+  </p>
+</div>
+
+<script src="/js/main.js?v=27" defer></script>
+</body>
+</html>
