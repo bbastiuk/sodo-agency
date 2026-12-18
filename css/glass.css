@@ -169,3 +169,29 @@ body:has(#ck:not([hidden])) .hero{
  .hero__foot .hero__lead{margin-block:-9px 9px}
  body:has(#ck:not([hidden])) .hero__foot .hero__lead{margin-block:-4px 4px}
 }
+
+.compare{position:absolute;top:calc(var(--hd-safe) + 10px);left:var(--gut);z-index:4;display:flex;gap:2px;background:#ffffffc9;border-radius:28px;padding:3px;box-shadow:0 2px 10px #16151412}
+.compare button{font:600 14px var(--text);color:var(--ink);border-radius:24px;width:40px;height:38px;cursor:pointer}
+.compare [aria-pressed=true]{background:var(--ink);color:#fff}
+.agency-label{display:none}
+[data-study=D] .agency-label{display:block;font:600 clamp(13px,3.55cqi,17px)/1.2 var(--text);letter-spacing:-.02em;margin:0 0 .65em .09em;color:var(--ink)}
+[data-study=D] .headline{font:900 14.85cqi/.92 var(--display);height:auto;text-transform:uppercase;align-items:flex-start;letter-spacing:-.055em;color:var(--ink);margin-left:-.055em}
+[data-study=D] .headline>span+span{font-size:16.65cqi}
+[data-study=D] .period{display:inline-block;margin-left:.015em}
+[data-study=D] .hero__foot{text-align:left;align-items:flex-start}
+[data-study=D] .hero__lead{text-wrap:pretty}
+[data-study=D] .lead--hero{align-self:flex-start}
+:lang(en)[data-study=D] .headline{font-size:14cqi}
+:lang(en)[data-study=D] .headline>span+span{font-size:19.8cqi}
+:lang(pl)[data-study=D] .headline{font-size:15.9cqi}
+:lang(pl)[data-study=D] .headline>span+span{font-size:17.2cqi}
+@media(min-width:621px){
+ html[data-study=D] .headline{font-size:min(9.3cqi,15svh);width:auto}
+ html[data-study=D] .headline>span+span{font-size:min(10.6cqi,17svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-study=D] body.is-done [data-i18n="hero.w2"]{display:inline-block;animation:resolveWord .58s .06s ease-out both}
+ [data-study=D] body.is-done .period{animation:setPeriod .38s .53s cubic-bezier(.18,.85,.32,1.08) both}
+}
+@keyframes resolveWord{from{filter:blur(.12em);opacity:.28}to{filter:blur(0);opacity:1}}
+@keyframes setPeriod{from{transform:translateY(-.46em);opacity:0}to{transform:translateY(0);opacity:1}}
