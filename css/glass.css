@@ -164,3 +164,8 @@ body:has(#ck:not([hidden])) .hero{
  html:not(:lang(uk)) .headline{font-size:min(9.7cqi,14svh,140px)}
  .hero__foot .hero__lead{max-width:46ch}
 }
+
+@media(max-width:620px){
+ .hero__foot .hero__lead{margin-block:-9px 9px}
+ body:has(#ck:not([hidden])) .hero__foot .hero__lead{margin-block:-4px 4px}
+}
