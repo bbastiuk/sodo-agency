@@ -79,7 +79,7 @@ window.sodoPixel = function () {
 };
 try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } catch (e) {}
 </script>
-<link rel="stylesheet" href="/css/glass.css?v=6">
+<link rel="stylesheet" href="/css/glass.css?v=7">
 </head>
 
 <body class="is-loading">
@@ -142,7 +142,7 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
 <span id="top"></span>
 
 <!-- ═══════════ 01 · ПЕРШИЙ ЕКРАН ═══════════ -->
-<section class="hero" aria-labelledby="heroT">
+<section class="hero" aria-labelledby="heroT"><div class="compare" role="group" aria-label="Wersja nagłówka"><button type="button" value="D">D</button><button type="button" value="E">E</button></div>
 
   <div class="fig fig--hero" id="fig" aria-hidden="true">
     <span class="fig__halo"></span>
@@ -151,10 +151,10 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
     <img class="fig__sharp" src="/assets/figures/figure.webp" alt="" width="913" height="1207">
   </div>
 
-  <h1 class="hero__t" id="heroT"><span class="headline"><span data-i18n="hero.w1">Musicie być</span> <span><span data-i18n="hero.w2">widoczni</span><span class="period">.</span></span></span></h1>
+  <h1 class="hero__t" id="heroT"><span class="agency-label">Agencja digital</span><span class="headline"><span data-i18n="hero.w1">Musicie być</span> <span><span data-i18n="hero.w2">widoczni</span><span class="period">.</span></span></span></h1>
 
   <div class="hero__foot">
-    <p class="hero__lead" id="heroLead" data-i18n="hero.lead">Pozyskujemy klientów dzięki reklamom i treściom. Tworzymy agentów AI, którzy odpowiadają na pytania i przyjmują zgłoszenia, nawet gdy jesteście offline.</p>
+    <p class="hero__lead" id="heroLead" data-short="Reklamy i treści przyciągają klientów. Agenci AI przyjmują zgłoszenia, nawet gdy jesteście offline." data-i18n="hero.lead">Pozyskujemy klientów dzięki reklamom i treściom. Tworzymy agentów AI, którzy odpowiadają na pytania i przyjmują zgłoszenia, nawet gdy jesteście offline.</p>
     <a class="lead lead--hero" href="#form"><span data-i18n="hero.cta">Omówimy projekt</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14M12.8 5.7 19 12l-6.2 6.3"/></svg></a>
   </div>
 </section>
@@ -812,6 +812,6 @@ try { if (localStorage.getItem('sodo:consent') === 'yes') window.sodoPixel(); } 
   </p>
 </div>
 
-<script src="/js/main.js?v=27" defer></script>
+<script src="/js/compare.js" defer></script><script src="/js/main.js?v=27" defer></script>
 </body>
 </html>
