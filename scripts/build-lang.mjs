@@ -53,7 +53,7 @@ function build(code) {
 
   // ── голова ──
   h = sub(h, /<!-- Тільки на кореневій[\s\S]*?<script id="langGo">[\s\S]*?<\/script>\r?\n/, '', 'langGo');
-  h = sub(h, /<html lang="uk">/, `<html lang="${code}">`, 'html lang');
+  h = sub(h, /<html data-study="D" lang="uk">/, `<html data-study="D" lang="${code}">`, 'html lang');
   h = sub(h, /(<title>)[^<]*(<\/title>)/, `$1${escText(get('doc.title'))}$2`, 'title');
   h = sub(h, /(<meta name="description" content=")[^"]*/, `$1${escAttr(get('doc.desc'))}`, 'description');
   h = sub(h, /(<meta property="og:locale" content=")[^"]*/, `$1${L.locale}`, 'og:locale');
