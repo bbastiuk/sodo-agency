@@ -135,27 +135,6 @@
 .sw__tab .sw__go{top:var(--pad);right:var(--pad);bottom:auto;width:18px;height:18px}
 .sw__tab .sw__nm{margin-bottom:0}
 
-/* The second line comes into focus once, after the intro. */
-.hero__t{container-type:inline-size;padding-bottom:clamp(24px,3.8vh,52px)}
-.hero__t .hero__w--1{font-size:min(8.7cqi,106px);letter-spacing:-.045em}
-.hero__t .hero__w--2{font-size:min(14.55cqi,183px);letter-spacing:-.048em;margin-top:.24em}
-.hero__t .hero__key{isolation:isolate;white-space:nowrap;transform:rotate(-2.2deg);transform-origin:10% 50%;padding:.085em .16em .1em;margin-left:.025em;background:var(--pink);border-radius:.09em}
-.hero__t .hero__mark,body.is-lit .hero__t .hero__mark{
- inset:-.075em;height:auto;transform:none;transition:none;border-radius:0;
- --line:linear-gradient(var(--ink) 0 0);--w:clamp(2px,.035em,5px);
- background:var(--line) top left,var(--line) top right,var(--line) bottom left,var(--line) bottom right,
- var(--line) top left,var(--line) top right,var(--line) bottom left,var(--line) bottom right;
- background-repeat:no-repeat;
- background-size:.25em var(--w),.25em var(--w),.25em var(--w),.25em var(--w),var(--w) .25em,var(--w) .25em,var(--w) .25em,var(--w) .25em
-}
-.hero__foot .hero__lead{max-width:57ch;text-wrap:pretty;color:var(--ink);font-size:clamp(15px,3.95vw,18px)}
-@media(prefers-reduced-motion:no-preference){
- body.is-done .hero__key .hero__word{animation:sodoFocus .62s .15s ease-out both}
- body.is-done .hero__t .hero__mark{animation:sodoFrame .62s .15s var(--e) both}
-}
-@keyframes sodoFocus{from{filter:blur(.12em)}to{filter:blur(0)}}
-@keyframes sodoFrame{from{transform:scale(1.09,1.5);opacity:0}to{transform:scale(1);opacity:1}}
-
 /* Keep the opening message and CTA above the consent panel. */
 body:has(#ck:not([hidden])) .hero{
  padding-bottom:calc(var(--notice-h, 160px) + 26px + env(safe-area-inset-bottom,0px));
@@ -168,7 +147,20 @@ body:has(#ck:not([hidden])) .hero{
  body:has(#ck:not([hidden])) .hero__foot{gap:4px}
  body:has(#ck:not([hidden])) .hero__t{padding-bottom:22px}
 }
+
+.hero__t{container-type:inline-size;text-transform:none;padding-bottom:clamp(24px,3.8vh,52px)}
+.headline{display:flex;flex-direction:column;justify-content:center;align-items:center;
+ height:27.544cqi;font:600 15.12cqi/.97 var(--text);letter-spacing:-.061em;color:#1d1d1f}
+.headline>span{white-space:nowrap}
+.headline .period{color:var(--pink)}
+.hero__foot{align-items:center;text-align:center}
+.hero__foot .hero__lead{max-width:57ch;text-wrap:balance;color:var(--ink);font-size:clamp(15px,3.95vw,18px)}
+.hero__foot .lead--hero{align-self:center;justify-content:center;background:var(--ink);color:white;border-radius:99px;padding:0 24px;min-height:46px;font:600 16px/1.2 var(--text);text-transform:none;letter-spacing:-.015em}
+.hero__foot .lead--hero::after{display:none}
+.hero__foot .lead--hero:hover{background:#303030}
 @media(min-width:621px){
- body:has(#ck:not([hidden])) .hero__t .hero__w--2{font-size:min(14.55cqi,18svh,183px)}
- body:has(#ck:not([hidden])) .hero__t .hero__w--1{font-size:min(8.7cqi,11svh,106px)}
+ .headline,.hero__foot{width:58%}
+ .headline{height:auto;font-size:min(11cqi,14svh,148px)}
+ html:not(:lang(uk)) .headline{font-size:min(9.7cqi,14svh,140px)}
+ .hero__foot .hero__lead{max-width:46ch}
 }
