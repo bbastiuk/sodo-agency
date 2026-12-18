@@ -17,7 +17,7 @@
     "mn.direct": "Napiszcie bezpośrednio",
     "hero.w1": "Musicie być",
     "hero.w2": "widoczni",
-    "hero.lead": "Pozyskujemy klientów dzięki reklamom i treściom. Tworzymy agentów AI, którzy odpowiadają na pytania i przyjmują zgłoszenia, nawet gdy jesteście offline.",
+    "hero.lead": "Reklamy, treści, strony i agenci AI, którzy pomagają zdobywać klientów. Wybierz jedną usługę lub zleć nam całość.",
     "hero.cta": "Omówimy projekt",
     "aria.stats": "Liczby doświadczenia",
     "one.n0": "30+",
@@ -79,7 +79,7 @@
     "serv.t3_2": "Start",
     "serv.x3_2": "— dostajecie gotową stronę",
     "serv.pr4": "Na zapytanie",
-    "serv.d4": "Tworzymy agentów AI i boty głosowe, które odpowiadają na pytania, zbierają informacje i przekazują zgłoszenia do CRM. Łączymy stronę, komunikatory i arkusze, żeby zespół nie musiał ręcznie przepisywać danych.",
+    "serv.d4": "Tworzymy agentów AI i boty głosowe, które odpowiadają na pytania, zbierają informacje i przekazują zgłoszenia do CRM, nawet gdy jesteście offline. Łączymy stronę, komunikatory i arkusze, żeby zespół nie musiał ręcznie przepisywać danych.",
     "serv.pr5": "Na zapytanie",
     "serv.d5": "Spojrzenie z boku na wasz marketing: co działa, co przepala budżet, co robić dalej.",
     "serv.add": "Dodatkowo: zdjęcia i wideo pod klucz — na zapytanie",
@@ -224,8 +224,8 @@
     "ck.yes": "Zgadzam się",
     "ck.no": "Odrzucam",
     "doc.title": "SODO — agencja digital: SMM, reklamy, strony www",
-    "doc.desc": "SODO — Pozyskujemy klientów dzięki reklamom i treściom. Tworzymy agentów AI, którzy odpowiadają na pytania i przyjmują zgłoszenia, nawet gdy jesteście offline.",
+    "doc.desc": "SODO — Reklamy, treści, strony i agenci AI, którzy pomagają zdobywać klientów. Wybierz jedną usługę lub zleć nam całość.",
     "og.title": "SODO — musicie być widoczni",
-    "og.desc": "Pozyskujemy klientów dzięki reklamom i treściom. Tworzymy agentów AI, którzy odpowiadają na pytania i przyjmują zgłoszenia, nawet gdy jesteście offline."
+    "og.desc": "Reklamy, treści, strony i agenci AI, którzy pomagają zdobywać klientów. Wybierz jedną usługę lub zleć nam całość."
   }
 }

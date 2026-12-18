@@ -17,7 +17,7 @@
     "mn.direct": "Message us directly",
     "hero.w1": "You must be",
     "hero.w2": "noticed",
-    "hero.lead": "We bring in customers through ads and content. We build AI agents that answer questions and take enquiries even when you’re offline.",
+    "hero.lead": "Ads, content, websites and AI agents that bring in customers. Choose one service or let us handle it all.",
     "hero.cta": "Discuss your project",
     "aria.stats": "Our experience in numbers",
     "one.n0": "30+",
@@ -79,7 +79,7 @@
     "serv.t3_2": "Launch",
     "serv.x3_2": "— you get a ready-to-go website",
     "serv.pr4": "On request",
-    "serv.d4": "We build AI agents and voice bots that answer questions, collect details and send leads to your CRM. We connect your website, messaging apps and spreadsheets so your team can skip manual data entry.",
+    "serv.d4": "We build AI agents and voice bots that answer questions, collect details and send leads to your CRM, even when you’re offline. We connect your website, messaging apps and spreadsheets so your team can skip manual data entry.",
     "serv.pr5": "On request",
     "serv.d5": "An outside look at your marketing: what works, what burns the budget, what to do next.",
     "serv.add": "Extra: full-service photo and video shoots — on request",
@@ -224,8 +224,8 @@
     "ck.yes": "Accept",
     "ck.no": "Decline",
     "doc.title": "SODO — digital agency: SMM, paid ads, websites",
-    "doc.desc": "SODO — We bring in customers through ads and content. We build AI agents that answer questions and take enquiries even when you’re offline.",
+    "doc.desc": "SODO — Ads, content, websites and AI agents that bring in customers. Choose one service or let us handle it all.",
     "og.title": "SODO — you must be noticed",
-    "og.desc": "We bring in customers through ads and content. We build AI agents that answer questions and take enquiries even when you’re offline."
+    "og.desc": "Ads, content, websites and AI agents that bring in customers. Choose one service or let us handle it all."
   }
 }
